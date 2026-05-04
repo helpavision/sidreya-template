@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-display: var(--app-font-display);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  /* Deep midnight navy range */
+  --background: 232 60% 10%; /* #0a0e2a */
+  --foreground: 45 30% 90%;
+
+  --card: 232 50% 12%; 
+  --card-foreground: 45 30% 90%;
+  --card-border: 41 49% 58%; /* #c9a961 */
+
+  /* Rose Gold / Gold */
+  --primary: 41 49% 58%; /* #c9a961 */
+  --primary-foreground: 232 60% 10%;
+
+  /* Dusty Rose / Plum */
+  --secondary: 330 30% 40%;
+  --secondary-foreground: 45 30% 90%;
+
+  --muted: 232 30% 20%;
+  --muted-foreground: 45 20% 70%;
+
+  --accent: 28 55% 64%; /* #d4a574 */
+  --accent-foreground: 232 60% 10%;
+
+  --border: 41 49% 58%;
+  --input: 232 40% 20%;
+  --ring: 41 49% 58%;
+
+  --app-font-sans: 'Inter', sans-serif;
+  --app-font-serif: 'Cormorant Garamond', serif;
+  --app-font-display: 'Playfair Display', serif;
+  --radius: 1rem;
+}
+
+.template-cinematic .dark, .template-cinematic.dark {
+  /* Same theme for dark mode, this app is dark by default */
+  --background: 232 60% 10%;
+  --foreground: 45 30% 90%;
+  --card: 232 50% 12%;
+  --card-foreground: 45 30% 90%;
+  --card-border: 41 49% 58%;
+  --primary: 41 49% 58%;
+  --primary-foreground: 232 60% 10%;
+  --secondary: 330 30% 40%;
+  --secondary-foreground: 45 30% 90%;
+  --muted: 232 30% 20%;
+  --muted-foreground: 45 20% 70%;
+  --accent: 28 55% 64%;
+  --accent-foreground: 232 60% 10%;
+  --border: 41 49% 58%;
+  --input: 232 40% 20%;
+  --ring: 41 49% 58%;
+}
+
+@layer base {
+  .template-cinematic * {
+    @apply border-border;
+  }
+
+  .template-cinematic {
+    @apply font-sans antialiased text-foreground;
+    position: relative;
+    background: linear-gradient(rgba(10, 14, 42, 0.8), rgba(10, 14, 42, 0.8)), url('./assets/images/bg.png');
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #0a0e2a;
+  }
+}
+
+.template-cinematic .glow-text {
+  text-shadow: 0 0 15px hsla(var(--primary) / 0.4);
+}
+
+.template-cinematic .gold-gradient-text {
+  background: linear-gradient(to right, #c9a961, #e8d08d, #c9a961);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.template-cinematic .glow-border {
+  box-shadow: 0 0 15px hsla(var(--primary) / 0.2), inset 0 0 10px hsla(var(--primary) / 0.1);
+  border-color: hsla(var(--primary) / 0.6);
+}
+
+/* Hide scrollbar for seamless cinematic experience */
+.template-cinematic ::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+.template-cinematic .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+.template-cinematic .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Floral Rain Animation */
+@keyframes floral-fall {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.5;
+  }
+  95% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(100vh) translateX(100px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.template-cinematic .floral-particle {
+  will-change: transform, opacity;
+}
