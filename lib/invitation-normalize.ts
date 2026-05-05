@@ -134,6 +134,22 @@ export const normalizeInvitationContent = (raw: unknown): InvitationContent => {
     .filter(Boolean) as InvitationContent["gallery"];
   const messages = normalizeMessages(source.messages);
 
+  // Events: prefer explicit events array in data, otherwise fall back to venue/base
+  const sourceEvents = asArray(source.events) as Record<string, unknown>[];
+  const normalizedEvents = sourceEvents.length > 0
+    ? sourceEvents
+        .map((ev, idx) => ({
+          title: safeString(ev.title ?? ev.name, base.events[idx]?.title ?? `Event ${idx + 1}`),
+          time: safeString(ev.time ?? ev.when, base.events[idx]?.time ?? ""),
+          icon: safeString(ev.icon, base.events[idx]?.icon ?? (idx === 0 ? "mosque" : idx === 1 ? "wine" : "mappin")),
+        }))
+        .filter((e) => Boolean(e.title || e.time))
+    : [
+        { ...base.events[0], name: "Haldi", time: nikah },
+        { ...base.events[1], name: "Reception", time: reception },
+        { ...base.events[2], name: "Venue", location: `${venueName}, ${venueLocation}` },
+      ];
+
   return {
     ...base,
     couple: {
@@ -148,11 +164,7 @@ export const normalizeInvitationContent = (raw: unknown): InvitationContent => {
       mapLink: safeString(venue.mapsUrl ?? venue.mapLink, base.venue.mapLink),
     },
     story: safeString(source.story, base.story),
-    events: [
-      { ...base.events[0], name: "Nikah", time: nikah },
-      { ...base.events[1], name: "Reception", time: reception },
-      { ...base.events[2], name: "Venue", location: `${venueName}, ${venueLocation}` },
-    ],
+    events: normalizedEvents,
     gallery: gallery.length > 0 ? gallery : base.gallery,
     messages: messages.length > 0 ? messages : base.messages,
     thankYouMessage: safeString(source.thankYouMessage, base.thankYouMessage),

@@ -61,11 +61,13 @@ function InvitationApp({ content: contentProp, publicSlug, isPreview, onSubmitRs
   const handleSubmitRsvp = onSubmitRsvp ?? submitRsvp;
   const handleSubmitGuestMessage = onSubmitGuestMessage ?? submitGuestMessage;
   const [stage, setStage] = useState<number>(1);
+  const [renderKey, setRenderKey] = useState(0);
   const { isPlaying, toggle, play } = useAudio(content?.musicUrl ?? '');
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     applyInvitationData(content);
+    setRenderKey((value) => value + 1);
   }, [content]);
 
   const handlePreloaderComplete = () => setStage(2);
@@ -145,6 +147,7 @@ function InvitationApp({ content: contentProp, publicSlug, isPreview, onSubmitRs
         {stage === 4 && <LanternScene onComplete={handleLanternsComplete} />}
 
         <div
+          key={renderKey}
           ref={scrollContainerRef}
           className={`relative z-10 w-full min-h-[100dvh] transition-opacity duration-1000 ${stage >= 5 ? "opacity-100" : "opacity-0 pointer-events-none h-screen overflow-hidden"}`}
         >

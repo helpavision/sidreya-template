@@ -27,10 +27,10 @@ export const invitationData: InvitationContent = {
   story: "Two hearts, one love story. Our journey began with a simple hello and turned into a forever.",
   events: [
     {
-      id: "nikah",
-      name: "Nikah",
+      id: "haldi",
+      name: "Haldi",
       time: "10:00 AM",
-      icon: "mosque",
+      icon: "gift",
     },
     {
       id: "reception",

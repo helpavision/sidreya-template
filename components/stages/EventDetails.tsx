@@ -4,14 +4,8 @@ import { MapPin } from "lucide-react";
 import { getIconComponent } from "@/lib/iconMatcher";
 
 export function EventDetails({ events, venue }: { events: any[] | undefined; venue?: any }) {
-  // Generate default events from venue if events array is empty
-  const safeEvents = events && events.length > 0 ? events : (
-    venue ? [
-      { title: "Nikah", time: venue.nikah || venue.time, icon: "mosque", name: "Nikah" },
-      { title: "Reception", time: venue.reception || venue.location, icon: "wine", name: "Reception" },
-      { title: "Venue", time: venue.location || venue.address, icon: "mappin", name: venue.name },
-    ].filter(e => e.time) : []
-  );
+  // Prefer events array from content/template defaults; do not inject hardcoded Nikah/Reception
+  const safeEvents = events ?? [];
 
   return (
     <CardFrame>
